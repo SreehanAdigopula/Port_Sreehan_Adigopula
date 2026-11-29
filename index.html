@@ -20,7 +20,6 @@ try{ if (localStorage.getItem('sa-theme') === 'dark') document.documentElement.s
 :root{
   --blue: oklch(0.41 0.205 266);
   --blue-deep: oklch(0.27 0.15 268);
-  --blue-soft: oklch(0.93 0.035 266);
   --signal: oklch(0.91 0.19 118);
   --ink: oklch(0.21 0.035 268);
   --muted: oklch(0.44 0.03 268);
@@ -29,7 +28,7 @@ try{ if (localStorage.getItem('sa-theme') === 'dark') document.documentElement.s
   --line: oklch(0.88 0.012 268);
   --on-blue: oklch(0.99 0.005 268);
   --on-blue-muted: oklch(0.99 0.005 268 / .78);
-  --hero: var(--blue); --link: var(--blue); --foot: var(--blue-deep); --shell: var(--blue-soft); --glow: 0;
+  --hero: var(--blue); --link: var(--blue); --foot: var(--blue-deep); --glow: 0;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
   --z-canvas: 0; --z-content: 1; --z-nav: 10;
@@ -38,7 +37,7 @@ try{ if (localStorage.getItem('sa-theme') === 'dark') document.documentElement.s
   --mono: "Geist Mono", ui-monospace, monospace;
 }
 [data-theme="dark"]{
-  --hero: oklch(0.125 0.045 270); --link: oklch(0.8 0.12 266); --foot: oklch(0.09 0.03 270); --shell: oklch(0.25 0.07 266);
+  --hero: oklch(0.125 0.045 270); --link: oklch(0.8 0.12 266); --foot: oklch(0.09 0.03 270);
   --ink: oklch(0.955 0.008 268); --muted: oklch(0.76 0.025 268);
   --bg: oklch(0.165 0.03 268); --surface: oklch(0.205 0.035 268); --line: oklch(0.31 0.035 268);
   --blue-deep: oklch(0.23 0.13 268); --glow: 1; color-scheme: dark;
@@ -174,46 +173,45 @@ h2{font-size:clamp(2.5rem,6.5vw,4.75rem); line-height:.98; letter-spacing:-0.03e
 
 /* featured research */
 .feature{
-  margin-top:clamp(2.5rem,6vw,4.5rem); background:var(--shell); border-radius:1.25rem; padding:.5rem;
+  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  margin-top:clamp(2rem,5vw,3.75rem); border-radius:1.25rem; overflow:hidden;
+  background:var(--blue-deep); color:var(--on-blue);
 }
-.feature{perspective:1400px}
-.feature-core{
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .6s var(--ease); will-change:transform;
-  background:var(--blue-deep); color:var(--on-blue); border-radius:.875rem; overflow:hidden;
-  display:grid; grid-template-columns:1.05fr .95fr; box-shadow:inset 0 1px 0 oklch(1 0 0 / .12);
+.feature-copy,.feature-method{padding:clamp(1.5rem,4vw,3.5rem)}
+.feature-copy{display:flex; flex-direction:column; align-items:flex-start; justify-content:center}
+.feature-award{color:var(--signal); line-height:1.5}
+.feature h3{
+  max-width:18ch; margin:1rem 0;
+  font-size:clamp(2rem,4.4vw,3.35rem); line-height:1.03; letter-spacing:-.035em;
+  text-wrap:balance;
 }
-.feature-copy{padding:clamp(1.5rem,4vw,3.25rem)}
-.tag-row{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .75rem; color:var(--on-blue-muted); line-height:1.4}
-.tag{display:inline-block; white-space:nowrap; flex:none; font-family:var(--mono); font-size:.75rem; padding:.3rem .65rem; border-radius:999px; background:var(--signal); color:var(--blue-deep); font-weight:500}
-.feature h3{font-size:clamp(1.75rem,3.4vw,2.6rem); line-height:1.04; letter-spacing:-0.025em; margin:1.1rem 0 1rem; font-weight:700}
-.feature-copy p{color:var(--on-blue-muted); max-width:44ch}
-.steps{list-style:none; margin:1.75rem 0 2rem; padding:0; display:grid; gap:.6rem; counter-reset:s}
-.steps li{display:grid; grid-template-columns:2.1rem 1fr; align-items:baseline; counter-increment:s; color:var(--on-blue)}
-.steps li::before{content:counter(s,decimal-leading-zero); font-family:var(--mono); font-size:.75rem; color:var(--signal)}
-.lab{padding:clamp(1.5rem,4vw,3.25rem); background:oklch(0.22 0.12 268); display:flex; flex-direction:column; gap:1.25rem}
-.lab-head{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; color:var(--on-blue-muted)}
-.switches{display:grid; gap:.35rem}
-.sw{
-  display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem .85rem; border-radius:.625rem; cursor:pointer;
-  background:oklch(1 0 0 / .05); transition:background-color .3s var(--ease); font-size:.9688rem;
+.feature-copy > p:not(.feature-award){max-width:43ch; color:var(--on-blue-muted)}
+.feature-copy .btn{margin-top:1.75rem}
+.feature-method{
+  min-width:0; align-self:stretch; background:oklch(0.21 0.095 268);
+  border-inline-start:1px solid oklch(1 0 0 / .13);
 }
-.sw:hover{background:oklch(1 0 0 / .09)}
-.sw input{position:absolute; opacity:0; pointer-events:none}
-.sw .track{flex:none; width:2.6rem; height:1.5rem; border-radius:999px; background:oklch(1 0 0 / .18); position:relative; transition:background-color .3s var(--ease)}
-.sw .track::after{content:""; position:absolute; top:.1875rem; left:.1875rem; width:1.125rem; height:1.125rem; border-radius:50%; background:var(--on-blue); transition:transform .45s var(--ease)}
-.sw input:checked + .track{background:var(--signal)}
-.sw input:checked + .track::after{transform:translateX(1.1rem); background:var(--blue-deep)}
-.sw input:focus-visible + .track{outline:2px solid var(--signal); outline-offset:3px}
-.meter{margin-top:auto}
-.meter-row{display:flex; justify-content:space-between; align-items:baseline; gap:1rem}
-.meter-val{font-size:clamp(2.25rem,5vw,3.25rem); font-weight:700; letter-spacing:-0.03em; line-height:1; font-variant-numeric:tabular-nums}
-.verdict{font-family:var(--mono); font-size:.8125rem; padding:.3rem .65rem; border-radius:999px; background:var(--signal); color:var(--blue-deep); transition:background-color .4s var(--ease), color .4s var(--ease)}
-.verdict.bad{background:oklch(0.72 0.19 35); color:oklch(0.18 0.05 35)}
-.bar{height:.5rem; border-radius:999px; background:oklch(1 0 0 / .14); margin-top:.9rem; overflow:hidden}
-.bar i{display:block; height:100%; width:100%; transform-origin:left; transform:scaleX(.2); background:var(--signal); border-radius:999px; transition:transform .7s var(--ease), background-color .4s var(--ease)}
-.bar i.bad{background:oklch(0.72 0.19 35)}
-.fine{font-size:.8125rem; color:var(--on-blue-muted); margin-top:.9rem}
-@media (max-width:900px){ .feature-core{grid-template-columns:1fr} }
+.feature-method h4{font-size:1.125rem; margin:0 0 .85rem}
+.feature-method dl{margin:0}
+.feature-method dl > div{
+  display:grid; grid-template-columns:minmax(0,8ch) minmax(0,1fr); gap:.65rem 1rem;
+  padding:.85rem 0; border-top:1px solid oklch(1 0 0 / .17);
+}
+.feature-method dt{color:var(--signal); font-size:.75rem; padding-top:.2rem}
+.feature-method dd{margin:0; color:var(--on-blue-muted); line-height:1.45}
+.research-note{margin-top:.65rem; border-top:1px solid oklch(1 0 0 / .17)}
+.research-note summary{
+  width:fit-content; padding:.85rem 0; cursor:pointer;
+  color:var(--on-blue); text-decoration:underline; text-underline-offset:.22em;
+}
+.light .feature :focus-visible{outline-color:var(--signal)}
+.research-note summary:hover{color:var(--signal)}
+.research-note p{color:var(--on-blue-muted); margin:0 0 .55rem}
+.research-note code{color:var(--signal); overflow-wrap:anywhere}
+@media (max-width:760px){
+  .feature{grid-template-columns:1fr}
+  .feature-method{border-inline-start:0; border-top:1px solid oklch(1 0 0 / .13)}
+}
 
 /* project rows */
 .rows{margin-top:clamp(3rem,7vw,5rem); border-top:1px solid var(--line)}
@@ -254,7 +252,7 @@ div.row .dot{visibility:hidden}
 .tl h3{font-size:1.375rem; letter-spacing:-0.015em; line-height:1.2; font-weight:700}
 .tl .org{color:var(--link); font-weight:600; font-size:1rem; margin:.2rem 0 .6rem}
 .tl p{color:var(--muted); font-size:1rem; max-width:56ch}
-@media (max-width:900px){ .path-grid{grid-template-columns:1fr} .path-head{position:static} }
+@media (max-width:900px){ .path-grid{grid-template-columns:minmax(0,1fr)} .path-head{position:static} }
 @media (max-width:560px){ .tl li{grid-template-columns:1fr; gap:.4rem} }
 
 /* recognition */
@@ -293,7 +291,7 @@ div.row .dot{visibility:hidden}
 .ink-row{margin-top:clamp(2.5rem,5vw,4rem); color:var(--muted)}
 .ink{color:var(--bg); user-select:all; -webkit-user-select:all}
 .ink::selection{color:oklch(0.2 0.05 268); background:var(--signal)}
-.darkflag{margin-top:1.5rem; color:oklch(0.985 0.003 268); user-select:none; -webkit-user-select:none}
+.darkflag{margin-top:1.5rem; overflow-wrap:anywhere; color:oklch(0.985 0.003 268); user-select:none; -webkit-user-select:none}
 [data-theme="dark"] .darkflag{color:var(--signal); user-select:text; -webkit-user-select:text}
 .fine b{color:var(--signal); font-weight:500; font-family:var(--mono)}
 
@@ -346,7 +344,10 @@ body.flag-open{overflow:hidden}
 .contact h2{font-size:clamp(2.75rem,8vw,6rem); max-width:12ch}
 .contact .lede{max-width:40ch}
 .contact-foot{margin-top:auto; padding-top:1.1rem; padding-bottom:1.1rem; background:var(--foot); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem; color:var(--on-blue-muted)}
-.contact-foot a{text-underline-offset:3px}
+.flag-hunt-note{
+  flex-basis:100%; margin:0 0 .2rem; padding-bottom:.75rem;
+  border-bottom:1px solid oklch(1 0 0 / .16); line-height:1.6;
+}
 
 /* reveals — content is visible by default; JS opts elements in */
 .js .rv{opacity:0; transform:translateY(1.75rem); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:var(--d,0ms)}
@@ -356,8 +357,7 @@ body.flag-open{overflow:hidden}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .js .rv, .js .rows .row.rv{opacity:1; transform:none; transition:none}
-  .feature-core{transform:none}
-  .row::before, .btn .dot, .row .dot, .sw .track::after, .bar i{transition-duration:.01ms}
+  .row::before, .btn .dot, .row .dot{transition-duration:.01ms}
 }
 @media (prefers-reduced-transparency: reduce){
   .nav{background:var(--blue-deep); backdrop-filter:none; -webkit-backdrop-filter:none}
@@ -388,7 +388,7 @@ body.flag-open{overflow:hidden}
     <div class="cta-row">
       <a class="btn btn-signal" href="#work">See the work
         <span class="dot"><svg viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></span></a>
-      <a class="btn btn-ghost" href="https://github.com/SreehanAdigopula">GitHub
+      <a class="btn btn-ghost" href="https://github.com/SreehanAdigopula" target="_blank" rel="noopener noreferrer">GitHub
         <span class="dot"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a>
     </div>
   </div>
@@ -416,48 +416,38 @@ body.flag-open{overflow:hidden}
 <section class="light" id="work" style="padding-top:0">
   <div class="wrap">
     <h2 class="rv">Work</h2>
-    <p class="sub rv">Research and projects, most recent thinking first.</p>
+    <p class="sub rv">Selected research and software projects.</p>
 
-    <div class="feature rv">
-      <div class="feature-core">
-        <div class="feature-copy">
-          <div class="tag-row"><span class="tag">2nd place</span><span class="mono">Systems Software · Mercer Science &amp; Engineering Fair 2026</span></div>
-          <h3>Evaluating TLS security configurations with machine learning</h3>
-          <p>Can a simple model look at how a website's TLS is set up and say whether it's secure or vulnerable? I built the dataset, the classifier, and a tool to test it on live sites.</p>
-          <ol class="steps">
-            <li>Described each configuration with 25 TLS features</li>
-            <li>Trained a logistic regression classifier</li>
-            <li>Stress-tested it by adding noise to the inputs</li>
-            <li>Built an OpenSSL-based probe for live servers</li>
-          </ol>
-          <a class="btn btn-signal" href="https://github.com/SreehanAdigopula/TLS-Security-Research">Read the research
-            <span class="dot"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a>
-        </div>
-        <div class="lab" aria-label="Interactive demo">
-          <div class="lab-head"><span class="mono">Try the idea</span><span class="mono">server config</span></div>
-          <div class="switches" id="switches">
-            <label class="sw"><span>TLS 1.0 / 1.1 still enabled</span><input type="checkbox" data-w="1.7"><span class="track"></span></label>
-            <label class="sw"><span>Weak cipher suites offered</span><input type="checkbox" data-w="2.0"><span class="track"></span></label>
-            <label class="sw"><span>No forward secrecy</span><input type="checkbox" data-w="1.2"><span class="track"></span></label>
-            <label class="sw"><span>HSTS header missing</span><input type="checkbox" data-w="0.8"><span class="track"></span></label>
-            <label class="sw"><span>TLS 1.3 supported</span><input type="checkbox" data-w="-1.3" checked><span class="track"></span></label>
-          </div>
-          <div class="meter" aria-live="polite">
-            <div class="meter-row"><span class="meter-val" id="mval">7%</span><span class="verdict" id="verdict">likely secure</span></div>
-            <div class="bar"><i id="mbar"></i></div>
-            <p class="fine">A toy version with made-up weights, to show how a classifier turns settings into a score. The real project uses 25 features.</p>
-          </div>
-        </div>
+    <article class="feature rv" aria-labelledby="tls-research-title">
+      <div class="feature-copy">
+        <p class="feature-award mono">2nd place in Systems Software<br>2026 Mercer Science &amp; Engineering Fair</p>
+        <h3 id="tls-research-title">Evaluating TLS security with machine learning</h3>
+        <p>I built a dataset and classifier to study whether a model can distinguish secure TLS configurations from vulnerable ones.</p>
+        <a class="btn btn-signal" href="https://github.com/SreehanAdigopula/TLS-Security-Research" target="_blank" rel="noopener noreferrer">Read the research
+          <span class="dot"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a>
       </div>
-    </div>
+      <div class="feature-method">
+        <h4>How I tested it</h4>
+        <dl>
+          <div><dt class="mono">Dataset</dt><dd>Represented each configuration with 25 TLS features.</dd></div>
+          <div><dt class="mono">Model</dt><dd>Trained a logistic regression classifier.</dd></div>
+          <div><dt class="mono">Testing</dt><dd>Added noise to test robustness and built an OpenSSL probe for live servers.</dd></div>
+        </dl>
+        <details class="research-note">
+          <summary>Research note</summary>
+          <p>Logistic regression turns the measured TLS features into an estimated probability for the classifier.</p>
+          <code id="researchFlag"></code>
+        </details>
+      </div>
+    </article>
 
     <div class="rows">
-      <a class="row rv" href="https://friction-brown.vercel.app">
+      <a class="row rv" href="https://friction-brown.vercel.app" target="_blank" rel="noopener noreferrer">
         <div><h3>Friction</h3><span class="kind mono">Adaptive study app · live</span></div>
         <p>Tracks task completion, distraction and missed work, then changes your study rules based on those patterns. Currently collecting user feedback and improving with each test.</p>
         <span class="dot"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
       </a>
-      <a class="row rv" href="https://securestart-lemon.vercel.app">
+      <a class="row rv" href="https://securestart-lemon.vercel.app" target="_blank" rel="noopener noreferrer">
         <div><h3>SecureStart</h3><span class="kind mono">Security readiness · live</span></div>
         <p>Helps small organizations, clubs and nonprofits review the basics: 2FA, shared accounts, backups, domain ownership and account recovery. Ends with a simple risk assessment and next steps.</p>
         <span class="dot"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
@@ -467,12 +457,12 @@ body.flag-open{overflow:hidden}
         <p>A medication-reminder app that helps people keep track of schedules and doses. Designed, built and published end to end.</p>
         <span class="dot" aria-hidden="true"></span>
       </div>
-      <a class="row rv" href="https://github.com/SreehanAdigopula/ClarifAI_Sreehan">
+      <a class="row rv" href="https://github.com/SreehanAdigopula/ClarifAI_Sreehan" target="_blank" rel="noopener noreferrer">
         <div><h3>ClarifAI</h3><span class="kind mono">Team project · AI + real-time</span></div>
         <p>AI-guided conversation support with private rooms and a real-time discussion flow. Built with three teammates.</p>
         <span class="dot"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
       </a>
-      <a class="row rv" href="https://github.com/SreehanAdigopula/CrownScore">
+      <a class="row rv" href="https://github.com/SreehanAdigopula/CrownScore" target="_blank" rel="noopener noreferrer">
         <div><h3>CrownScore</h3><span class="kind mono">Computer vision prototype</span></div>
         <p>Guided photo check-ins analysed with computer vision that runs entirely in the browser. An educational prototype, not a diagnostic tool.</p>
         <span class="dot"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
@@ -550,16 +540,16 @@ body.flag-open{overflow:hidden}
       <h2 class="rv">Let's build something.</h2>
       <p class="lede rv">Research collaborations, hackathon teams, or a problem that needs a second look. The fastest way to reach me is LinkedIn.</p>
       <div class="cta-row rv">
-        <a class="btn btn-signal" href="https://www.linkedin.com/in/asreehan/">LinkedIn
+        <a class="btn btn-signal" href="https://www.linkedin.com/in/asreehan/" target="_blank" rel="noopener noreferrer">LinkedIn
           <span class="dot"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a>
-        <a class="btn btn-ghost" href="https://github.com/SreehanAdigopula">GitHub
+        <a class="btn btn-ghost" href="https://github.com/SreehanAdigopula" target="_blank" rel="noopener noreferrer">GitHub
           <span class="dot"><svg viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a>
       </div>
     </div>
   </section>
   <div class="contact-foot mono" style="padding-left:var(--pad); padding-right:var(--pad)">
+    <p class="flag-hunt-note">Seven hidden flags, zero points. They’re here for fun and a chance to practice exploring a website and inspecting its source code.</p>
     <span>© 2026 Sreehan Adigopula</span>
-    <span>Seven flags are hidden on this site</span>
     <span>West Windsor-Plainsboro High School South</span>
   </div>
 </footer>
@@ -633,33 +623,8 @@ body.flag-open{overflow:hidden}
     });
   }
 
-  /* ---- toy classifier ---- */
-  var boxes = document.querySelectorAll('#switches input'), mval = document.getElementById('mval'),
-      mbar = document.getElementById('mbar'), verdict = document.getElementById('verdict');
-  var fineText = document.querySelector('.lab .fine').textContent;
-  function score(){
-    var z = -1.3; boxes.forEach(function(b){ if(b.checked) z += parseFloat(b.dataset.w); });
-    var p = 1/(1+Math.exp(-z)), bad = p >= .5;
-    mval.textContent = Math.round(p*100) + '%';
-    mbar.style.transform = 'scaleX(' + Math.max(.03,p).toFixed(3) + ')';
-    mbar.classList.toggle('bad', bad); verdict.classList.toggle('bad', bad);
-    verdict.textContent = bad ? 'likely vulnerable' : 'likely secure';
-    var worst = true; boxes.forEach(function(b){ if ((parseFloat(b.dataset.w) > 0) !== b.checked) worst = false; });
-    var fine = document.querySelector('.lab .fine');
-    if (worst){ verdict.textContent = 'worst possible'; fine.innerHTML = 'You built the least secure server this demo allows. <b></b>'; fine.querySelector('b').textContent = un('ZmxhZ3t3b3JzdF9zZXJ2ZXJfY29uZmlnX2V2ZXJ9'); }
-    else if (fine.querySelector('b')) fine.textContent = fineText;
-  }
-  boxes.forEach(function(b){ b.addEventListener('change', score); }); score();
-
   /* ---- magnetic buttons (mouse only) ---- */
   if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var feat = document.querySelector('.feature'), core = document.querySelector('.feature-core');
-    feat.addEventListener('pointermove', function(e){
-      var r = feat.getBoundingClientRect();
-      core.style.setProperty('--ry', (((e.clientX - r.left)/r.width - .5)*5).toFixed(2) + 'deg');
-      core.style.setProperty('--rx', ((.5 - (e.clientY - r.top)/r.height)*4).toFixed(2) + 'deg');
-    });
-    feat.addEventListener('pointerleave', function(){ core.style.setProperty('--rx','0deg'); core.style.setProperty('--ry','0deg'); });
     document.querySelectorAll('.btn').forEach(function(b){
       b.addEventListener('pointermove', function(e){
         var r = b.getBoundingClientRect();
@@ -676,6 +641,7 @@ body.flag-open{overflow:hidden}
     sudo:  {f:'ZmxhZ3tyb290X2FjY2Vzc19ncmFudGVkfQ==', note:"You typed the magic word. Asking nicely for root has worked on worse systems than this one. Here's your reward."}
   }, currentFlag = 'sword';
   function showFlag(id){ currentFlag = id; if (location.hash === '#flag') route(); else location.hash = 'flag'; }
+  document.getElementById('researchFlag').textContent = un('ZmxhZ3tyZWFkX3RoZV9yZXNlYXJjaF9ub3Rlc30=');
   document.getElementById('inkFlag').textContent = un('ZmxhZ3tpbnZpc2libGVfaW5rX3N0aWxsX3dvcmtzfQ==');
   document.getElementById('darkFlag').textContent = un('ZmxhZ3tzb21lX3RoaW5nc19vbmx5X3Nob3dfaW5fdGhlX2Rhcmt9');
   try{ console.log('%cLooking under the hood? Good instinct.\n' + un('ZmxhZ3t0aGVfY29uc29sZV9zZWVzX2V2ZXJ5dGhpbmd9') + '\n%cAnother one opens if you type the word every Linux user reaches for when they are told "permission denied".',

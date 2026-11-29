@@ -22,11 +22,11 @@ The site also highlights my experience with MIT Beaver Works Summer Institute, C
 
 ## Technology
 
-Built with HTML, CSS, and vanilla JavaScript in a single file, `REAL_PORTFOLIO.html`. Three.js is loaded from a CDN, and typography is provided by Google Fonts. There is no build step or package installation.
+Built with HTML, CSS, and vanilla JavaScript in a single file, `index.html`. Three.js is loaded from a CDN, and typography is provided by Google Fonts. There is no build step or package installation.
 
 ## Run locally
 
-Clone this repository and open `REAL_PORTFOLIO.html` in a modern web browser:
+Clone this repository and open `index.html` in a modern web browser:
 
 ```bash
 git clone https://github.com/SreehanAdigopula/Port_Sreehan_Adigopula.git
@@ -39,15 +39,15 @@ Alternatively, start a local server from the repository folder:
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000/REAL_PORTFOLIO.html.
+Then visit http://localhost:8000/.
 
 An internet connection is needed to load the external fonts and Three.js.
 
 ## Editing and hosting
 
-The page content, styles, and scripts are all inside `REAL_PORTFOLIO.html`. Update that file to change project details, links, colors, or interactions.
+The page content, styles, and scripts are all inside `index.html`. Update that file to change project details, links, colors, or interactions.
 
-To serve the portfolio at the root URL on a static host such as GitHub Pages, use `index.html` as the entry filename. This repository currently keeps the portfolio as `REAL_PORTFOLIO.html`; pushing the source alone does not enable GitHub Pages.
+Deploy the repository root to Vercel as a static site. Vercel serves `index.html` at the root URL.
 
 ## Connect
 
